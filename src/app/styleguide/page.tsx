@@ -51,7 +51,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 export default function StyleguidePage() {
   return (
-    <main>
+    <>
       <Section spacing="sm" tone="sage">
         <Container>
           <SectionHeading
@@ -214,6 +214,6 @@ export default function StyleguidePage() {
           </Block>
         </Container>
       </Section>
-    </main>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { defaultLocale, getDirection } from "@/config/i18n";
 import { siteConfig } from "@/config/site";
+import { FloatingWhatsApp, SiteFooter, SiteHeader, SkipLink } from "@/components/layout";
 import { cormorant, manrope } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -33,7 +34,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       dir={getDirection(locale)}
       className={cn(cormorant.variable, manrope.variable)}
     >
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <SkipLink />
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        <FloatingWhatsApp />
+      </body>
     </html>
   );
 }

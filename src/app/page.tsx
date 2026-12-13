@@ -6,7 +6,7 @@ import { whatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
 export default function HomePage() {
   const { common } = getContent();
   return (
-    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center gap-6 px-6 py-20">
+    <div className="mx-auto flex min-h-[70dvh] max-w-3xl flex-col justify-center gap-6 px-6 py-20">
       <p className="text-gold-700 text-sm font-semibold tracking-[0.2em] uppercase">
         {common.onlineOnly}
       </p>
@@ -23,6 +23,6 @@ export default function HomePage() {
           {siteConfig.practitioner.name}, {siteConfig.practitioner.qualification}
         </span>
       </div>
-    </main>
+    </div>
   );
 }

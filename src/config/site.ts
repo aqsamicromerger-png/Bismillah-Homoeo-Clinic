@@ -25,7 +25,7 @@ export const siteConfig = {
     method: "Call consultation",
     /** Confirmed 13 Dec 2026. Days not specified yet, so none are shown. */
     hours: "10:00 AM – 1:00 PM" as string | null,
-    timeZone: "Pakistan Time (PKT)",
+    timeZone: "Pakistan time",
     /** To be confirmed. Keep null until Aqsa confirms. */
     fee: null as string | null,
   },
