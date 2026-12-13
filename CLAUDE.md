@@ -13,6 +13,14 @@ Permanent requirements for this project. Read this before any work. The full pla
 - **WhatsApp:** 0300 2795168 (international format for links: `923002795168`)
 - **Reference site (structure ideas only, never copy):** https://masood.com.pk/
 
+## Site structure (redesign, 13 Dec 2026)
+
+- Four main pages only: Home (`/`), About Us (`/about`), Services (`/services`), Contact / Book Online Consultation (`/contact`, form at `#book`).
+- No empty pages and no extra nav items. FAQ, education, privacy and disclaimer live as sections (`/#faq`, `/services#understanding-homeopathy`, `/contact#privacy`, `/services#disclaimer`).
+- Old URLs redirect via `next.config.ts`. Only genuinely unknown URLs show the branded 404.
+- Photos: Unsplash License and Pexels License images in `public/images` (IDs listed in README). Each photo is used once; avoid repeats. Never use a photo that could be mistaken for the practitioner.
+- Call link: `tel:+923002795168`. All links built from `src/config/site.ts` via `src/lib/whatsapp.ts`.
+
 ## Confirmed vs pending information
 
 Only publish what is confirmed above. The following are **not confirmed** and must **not** appear on the site until Aqsa confirms them:

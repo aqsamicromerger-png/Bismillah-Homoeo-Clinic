@@ -1,6 +1,7 @@
-import { mainNav, routes } from "@/config/navigation";
+import { anchors, mainNav, routes } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
 import { getContent } from "@/content";
-import { defaultWhatsappMessage, whatsappLink } from "@/lib/whatsapp";
+import { callLink, defaultWhatsappMessage, whatsappLink } from "@/lib/whatsapp";
 import { HeaderShell, type NavItem } from "./header-shell";
 
 /** Server wrapper: resolves copy and links, then hands them to the interactive shell. */
@@ -14,14 +15,18 @@ export function SiteHeader() {
   return (
     <HeaderShell
       items={items}
-      bookHref={routes.book}
-      bookLabel={common.bookAppointment}
+      topBar={layout.topBar.hours}
+      phoneDisplay={siteConfig.contact.phoneDisplay}
+      bookHref={anchors.book}
+      callHref={callLink}
       whatsappHref={whatsappLink(defaultWhatsappMessage)}
-      whatsappLabel={common.bookOnWhatsapp}
       labels={{
         nav: layout.mainNavLabel,
         open: layout.openMenu,
         close: layout.closeMenu,
+        book: common.bookConsultation,
+        call: common.callNow,
+        whatsapp: common.chatOnWhatsapp,
       }}
     />
   );

@@ -12,7 +12,7 @@ Prepared 13 Dec 2026. Updated the same day with Aqsa's confirmed details. No sit
 | Clinic | Bismillah Homeopathic, online consultations only |
 | WhatsApp | 0300 2795168 |
 | Palette | Forest green, sage green, ivory, subtle gold (approved) |
-| Architecture | 11 pages (approved) |
+| Architecture | 4 main pages: Home, About Us, Services, Contact / Book Online Consultation (redesign, 13 Dec 2026; replaces the earlier 11-page plan) |
 | Consultation hours | 10:00 AM – 1:00 PM (PKT), consultation by call |
 | Consultation fees | **To be confirmed**, not shown on site |
 | Health concerns list | **To be finalised** |

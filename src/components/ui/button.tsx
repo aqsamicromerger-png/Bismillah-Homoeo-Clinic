@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "whatsapp" | "light";
+export type ButtonVariant =
+  "primary" | "secondary" | "outline" | "ghost" | "whatsapp" | "light" | "outlineLight";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -16,7 +17,9 @@ const variants: Record<ButtonVariant, string> = {
     "border border-forest-700/25 bg-white/60 text-forest-800 hover:border-forest-700 hover:bg-white focus-visible:outline-forest-600",
   ghost: "text-forest-700 hover:bg-sage-100 focus-visible:outline-forest-600",
   whatsapp:
-    "bg-forest-700 text-white shadow-soft hover:bg-forest-600 hover:shadow-lift hover:-translate-y-0.5 focus-visible:outline-forest-600 [&_svg]:text-whatsapp",
+    "bg-whatsapp-dark text-white shadow-soft hover:bg-forest-700 hover:shadow-lift hover:-translate-y-0.5 focus-visible:outline-forest-600",
+  outlineLight:
+    "border border-white/40 text-white hover:bg-white/10 hover:border-white focus-visible:outline-white",
   light:
     "bg-white text-forest-800 shadow-soft hover:bg-ivory hover:-translate-y-0.5 focus-visible:outline-white",
 };

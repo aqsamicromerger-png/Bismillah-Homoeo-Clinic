@@ -39,7 +39,7 @@
   --color-ink-300: #9aa59f;
 
   --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #128c4a;
+  --color-whatsapp-dark: #0f7a3f;
 
   /* Typography (variables are set by next/font in the root layout) */
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
@@ -62,6 +62,18 @@
   --shadow-lift: 0 2px 4px rgb(15 46 34 / 0.05), 0 20px 40px -18px rgb(15 46 34 / 0.22);
 
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Above-the-fold entrance: pure CSS so hero content never waits for JavaScript. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes float-in {

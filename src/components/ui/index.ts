@@ -7,3 +7,4 @@ export { FormField, Input, Select, Textarea } from "./form-field";
 export { Logo, LogoMark } from "./logo";
 export { Section } from "./section";
 export { Eyebrow, Heading, SectionHeading } from "./typography";
+export { WhatsAppIcon } from "./whatsapp-icon";

@@ -14,6 +14,16 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  keywords: [
+    "homeopathic consultation",
+    "online homeopathy",
+    "homeopathic doctor online",
+    "Syed Aamir Hassan Sami",
+    "Bismillah Homeopathic",
+    "DHMS",
+  ],
+  authors: [{ name: siteConfig.name }],
+  formatDetection: { telephone: true },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,

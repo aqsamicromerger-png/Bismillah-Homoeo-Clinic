@@ -1,28 +1,62 @@
-import { siteConfig } from "@/config/site";
+import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/typography";
+import { ButtonLink } from "@/components/ui/button";
+import {
+  CtaBand,
+  EducationSection,
+  FaqSection,
+  HomeHero,
+  HowItWorks,
+  PractitionerIntro,
+  RemedyGallery,
+  ServicesGrid,
+  TrustStrip,
+} from "@/components/sections";
+import { routes } from "@/config/navigation";
 import { getContent } from "@/content";
-import { whatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
+import { organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { ArrowRight } from "lucide-react";
 
-/** Stage 1 placeholder: confirms tokens, fonts and config. Replaced in stage 4. */
+const { home } = getContent();
+
+export const metadata = pageMetadata({
+  title: home.meta.title,
+  description: home.meta.description,
+  path: "/",
+  absoluteTitle: true,
+});
+
 export default function HomePage() {
-  const { common } = getContent();
   return (
-    <div className="mx-auto flex min-h-[70dvh] max-w-3xl flex-col justify-center gap-6 px-6 py-20">
-      <p className="text-gold-700 text-sm font-semibold tracking-[0.2em] uppercase">
-        {common.onlineOnly}
-      </p>
-      <h1 className="text-display">{siteConfig.name}</h1>
-      <p className="text-ink-500 text-lg">{siteConfig.tagline}</p>
-      <div className="flex flex-wrap gap-3">
-        <a
-          href={whatsappLink(defaultWhatsappMessage)}
-          className="rounded-pill bg-forest-700 hover:bg-forest-600 px-6 py-3 font-semibold text-white transition-colors"
-        >
-          {common.bookOnWhatsapp}
-        </a>
-        <span className="rounded-pill border-sage-200 text-forest-700 border bg-white px-6 py-3">
-          {siteConfig.practitioner.name}, {siteConfig.practitioner.qualification}
-        </span>
-      </div>
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+      />
+      <HomeHero />
+      <TrustStrip />
+      <PractitionerIntro />
+      <RemedyGallery />
+      <Section tone="ivory" spacing="lg">
+        <Container size="wide" className="flex flex-col gap-12">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow={home.services.eyebrow}
+              title={home.services.title}
+              description={home.services.description}
+            />
+            <ButtonLink href={routes.services} variant="outline">
+              {home.services.cta} <ArrowRight />
+            </ButtonLink>
+          </div>
+          <ServicesGrid />
+        </Container>
+      </Section>
+      <HowItWorks />
+      <EducationSection />
+      <FaqSection />
+      <CtaBand />
+    </>
   );
 }

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Clock, Menu, Phone, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { cn } from "@/lib/utils";
 
 export interface NavItem {
@@ -16,11 +17,19 @@ export interface NavItem {
 
 interface HeaderShellProps {
   items: NavItem[];
+  topBar: string;
+  phoneDisplay: string;
   bookHref: string;
-  bookLabel: string;
+  callHref: string;
   whatsappHref: string;
-  whatsappLabel: string;
-  labels: { nav: string; open: string; close: string };
+  labels: {
+    nav: string;
+    open: string;
+    close: string;
+    book: string;
+    call: string;
+    whatsapp: string;
+  };
 }
 
 function isActive(pathname: string, href: string) {
@@ -29,10 +38,11 @@ function isActive(pathname: string, href: string) {
 
 export function HeaderShell({
   items,
+  topBar,
+  phoneDisplay,
   bookHref,
-  bookLabel,
+  callHref,
   whatsappHref,
-  whatsappLabel,
   labels,
 }: HeaderShellProps) {
   const pathname = usePathname();
@@ -89,124 +99,177 @@ export function HeaderShell({
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Background lives on its own layer: a backdrop-filter on the header itself
-          would become the containing block for the fixed mobile menu. */}
-      <div
-        aria-hidden
-        className={cn(
-          "ease-gentle absolute inset-0 -z-10 border-b transition-all duration-300",
-          scrolled || open
-            ? "border-sage-200/80 bg-ivory/90 shadow-[0_1px_0_rgb(15_46_34/0.02)] backdrop-blur-md"
-            : "bg-ivory border-transparent",
-        )}
-      />
-      <div className="relative mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link
-          href="/"
-          aria-label="Bismillah Homeopathic, home"
-          className="shrink-0 rounded-lg focus-visible:outline-offset-4"
-        >
-          <Logo />
-        </Link>
-
-        <nav aria-label={labels.nav} className="hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {items.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "rounded-pill relative px-3.5 py-2 text-[0.92rem] font-medium transition-colors duration-200",
-                      active ? "text-forest-800" : "text-ink-500 hover:text-forest-800",
-                    )}
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "bg-gold-500 ease-gentle absolute inset-x-3.5 -bottom-0.5 h-px origin-center transition-transform duration-300",
-                        active ? "scale-x-100" : "scale-x-0",
-                      )}
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <ButtonLink href={bookHref} size="sm" className="hidden sm:inline-flex">
-            {bookLabel}
-          </ButtonLink>
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => {
-              setOpenedAt(pathname);
-              setOpen((v) => !v);
-            }}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? labels.close : labels.open}
-            className="rounded-pill text-forest-800 hover:bg-sage-100 inline-flex size-11 items-center justify-center transition-colors xl:hidden"
-          >
-            {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
-          </button>
+    <>
+      {/* Utility bar */}
+      <div className="bg-forest-900 text-sage-200 hidden md:block">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-6 px-5 text-[0.8rem] sm:px-8">
+          <p className="flex items-center gap-2">
+            <Clock aria-hidden className="text-gold-300 size-3.5" />
+            {topBar}
+          </p>
+          <div className="flex items-center gap-5">
+            <a
+              href={callHref}
+              className="flex items-center gap-1.5 transition-colors hover:text-white"
+            >
+              <Phone aria-hidden className="text-gold-300 size-3.5" />
+              <span className="sr-only">{labels.call}: </span>
+              {phoneDisplay}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 transition-colors hover:text-white"
+            >
+              <WhatsAppIcon className="text-whatsapp size-3.5" />
+              {labels.whatsapp}
+            </a>
+          </div>
         </div>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id="mobile-menu"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={labels.nav}
-            initial={reduce ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="border-sage-200 bg-ivory fixed inset-x-0 top-18 bottom-0 overflow-y-auto border-t xl:hidden"
+      <header className="sticky top-0 z-40">
+        {/* Background lives on its own layer: a backdrop-filter on the header itself
+            would become the containing block for the fixed mobile menu. */}
+        <div
+          aria-hidden
+          className={cn(
+            "ease-gentle absolute inset-0 -z-10 border-b transition-all duration-300",
+            scrolled || open
+              ? "border-sage-200/80 bg-ivory/90 shadow-soft backdrop-blur-md"
+              : "border-sage-200/50 bg-ivory",
+          )}
+        />
+        <div className="relative mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+          <Link
+            href="/"
+            aria-label="Bismillah Homeopathic, home"
+            className="shrink-0 rounded-lg focus-visible:outline-offset-4"
           >
-            <nav aria-label={labels.nav} className="mx-auto flex max-w-xl flex-col gap-1 px-5 py-6">
+            <Logo />
+          </Link>
+
+          <nav aria-label={labels.nav} className="hidden lg:block">
+            <ul className="flex items-center gap-1">
               {items.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "flex items-center justify-between rounded-2xl px-4 py-3.5 font-serif text-2xl font-semibold transition-colors",
-                      active ? "bg-sage-100 text-forest-800" : "text-forest-900 hover:bg-sage-50",
-                    )}
-                  >
-                    {item.label}
-                    {active ? (
-                      <span aria-hidden className="bg-gold-500 size-1.5 rounded-full" />
-                    ) : null}
-                  </Link>
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "rounded-pill relative px-4 py-2 text-[0.95rem] font-medium transition-colors duration-200",
+                        active ? "text-forest-800" : "text-ink-500 hover:text-forest-800",
+                      )}
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "bg-gold-500 ease-gentle absolute inset-x-4 -bottom-0.5 h-px origin-center transition-transform duration-300",
+                          active ? "scale-x-100" : "scale-x-0",
+                        )}
+                      />
+                    </Link>
+                  </li>
                 );
               })}
-              <div className="border-sage-200 mt-6 flex flex-col gap-3 border-t pt-6">
-                <ButtonLink href={bookHref} size="lg" onClick={() => setOpen(false)}>
-                  {bookLabel}
-                </ButtonLink>
-                <ButtonLink href={whatsappHref} variant="outline" size="lg" external>
-                  <MessageCircle /> {whatsappLabel}
-                </ButtonLink>
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <ButtonLink
+              href={callHref}
+              variant="outline"
+              size="sm"
+              className="hidden lg:inline-flex"
+            >
+              <Phone /> {labels.call}
+            </ButtonLink>
+            <ButtonLink href={bookHref} size="sm" className="hidden sm:inline-flex">
+              {labels.book}
+            </ButtonLink>
+            <a
+              href={callHref}
+              aria-label={`${labels.call}: ${phoneDisplay}`}
+              className="rounded-pill text-forest-800 hover:bg-sage-100 inline-flex size-11 items-center justify-center transition-colors sm:hidden"
+            >
+              <Phone aria-hidden className="size-5" />
+            </a>
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => {
+                setOpenedAt(pathname);
+                setOpen((v) => !v);
+              }}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? labels.close : labels.open}
+              className="rounded-pill text-forest-800 hover:bg-sage-100 inline-flex size-11 items-center justify-center transition-colors lg:hidden"
+            >
+              {open ? (
+                <X className="size-6" aria-hidden />
+              ) : (
+                <Menu className="size-6" aria-hidden />
+              )}
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {open ? (
+            <motion.div
+              id="mobile-menu"
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={labels.nav}
+              initial={reduce ? false : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="border-sage-200 bg-ivory absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t lg:hidden"
+            >
+              <div className="mx-auto flex max-w-xl flex-col gap-1 px-5 py-6">
+                {items.map((item) => {
+                  const active = isActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex items-center justify-between rounded-2xl px-4 py-3.5 font-serif text-2xl font-semibold transition-colors",
+                        active ? "bg-sage-100 text-forest-800" : "text-forest-900 hover:bg-sage-50",
+                      )}
+                    >
+                      {item.label}
+                      {active ? (
+                        <span aria-hidden className="bg-gold-500 size-1.5 rounded-full" />
+                      ) : null}
+                    </Link>
+                  );
+                })}
+                <div className="border-sage-200 mt-6 flex flex-col gap-3 border-t pt-6">
+                  <ButtonLink href={bookHref} size="lg" onClick={() => setOpen(false)}>
+                    {labels.book}
+                  </ButtonLink>
+                  <ButtonLink href={whatsappHref} variant="whatsapp" size="lg" external>
+                    <WhatsAppIcon /> {labels.whatsapp}
+                  </ButtonLink>
+                  <ButtonLink href={callHref} variant="outline" size="lg">
+                    <Phone /> {labels.call} · {phoneDisplay}
+                  </ButtonLink>
+                </div>
               </div>
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </header>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }

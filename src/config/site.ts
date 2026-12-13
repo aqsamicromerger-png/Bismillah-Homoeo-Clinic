@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "Personal homeopathic care, wherever you are",
   description:
     "Online homeopathic consultations with Syed Aamir Hassan Sami (DHMS). Book your private consultation through WhatsApp.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://bismillah-homoeo-clinic.vercel.app",
 
   practitioner: {
     name: "Syed Aamir Hassan Sami",
@@ -31,9 +31,13 @@ export const siteConfig = {
   },
 
   contact: {
+    /** The single clinic number, used for WhatsApp and calls everywhere. */
+    phoneDisplay: "0300 2795168",
     whatsappDisplay: "0300 2795168",
     /** International format without "+" for wa.me links. */
     whatsappNumber: "923002795168",
+    /** E.164 format for tel: links. */
+    phoneE164: "+923002795168",
     email: null as string | null,
   },
 

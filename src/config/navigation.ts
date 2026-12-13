@@ -5,28 +5,20 @@
 export const routes = {
   home: "/",
   about: "/about",
-  homeopathy: "/about-homeopathy",
-  consultation: "/online-consultation",
-  concerns: "/health-concerns",
-  book: "/book-appointment",
-  faq: "/faq",
+  services: "/services",
   contact: "/contact",
-  privacy: "/privacy-policy",
-  terms: "/terms",
+} as const;
+
+/** In-page anchors used by buttons and footer links. */
+export const anchors = {
+  book: "/contact#book",
+  privacy: "/contact#privacy",
+  disclaimer: "/services#disclaimer",
+  faq: "/#faq",
+  understanding: "/services#understanding-homeopathy",
 } as const;
 
 export type RouteKey = keyof typeof routes;
 
 /** Order of links in the main navigation. */
-export const mainNav: RouteKey[] = [
-  "home",
-  "about",
-  "homeopathy",
-  "consultation",
-  "concerns",
-  "faq",
-  "contact",
-];
-
-export const footerExplore: RouteKey[] = ["about", "homeopathy", "consultation", "concerns"];
-export const footerPatients: RouteKey[] = ["book", "faq", "contact", "privacy", "terms"];
+export const mainNav: RouteKey[] = ["home", "about", "services", "contact"];
